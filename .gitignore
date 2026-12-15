@@ -1,0 +1,36 @@
+# ---------- Python / Jupyter ----------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+
+# ---------- Raw data (580k rows, re-downloadable) ----------
+data/raw/*
+!data/raw/.gitkeep
+*.gz
+
+# ---------- Saved models (large, re-trainable) ----------
+models/*
+!models/.gitkeep
+*.zip
+*.pt
+*.pth
+*.cbm
+*.pkl
+*.joblib
+
+# ---------- Tool folders created automatically ----------
+catboost_info/
+lightning_logs/
+mlruns/
+*.db
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

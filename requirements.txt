@@ -1,0 +1,29 @@
+# Install PyTorch first (CPU build):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+
+# core
+numpy
+pandas
+scikit-learn
+scipy
+
+# plots
+matplotlib
+seaborn
+missingno
+
+# models & tuning
+catboost
+pytorch-tabnet==4.1.0
+optuna
+
+# synthetic data
+imbalanced-learn
+sdv
+
+# notebooks & code style
+jupyter
+black
+flake8

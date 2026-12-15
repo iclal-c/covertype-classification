@@ -1,0 +1,55 @@
+"""Shared project settings. Import from here instead of re-typing values.
+
+Usage in a notebook (notebooks/ folder):
+    import sys; sys.path.append("..")
+    from src.config import RANDOM_STATE, PATHS, CLASS_NAMES
+"""
+from pathlib import Path
+
+# Project root = folder that contains src/
+ROOT = Path(__file__).resolve().parents[1]
+
+RANDOM_STATE = 42
+
+PATHS = {
+    "raw": ROOT / "data" / "raw",
+    "sample": ROOT / "data" / "sample",
+    "splits": ROOT / "data" / "splits",
+    "missing": ROOT / "data" / "missing",
+    "processed": ROOT / "data" / "processed",
+    "synthetic": ROOT / "data" / "synthetic",
+    "preds": ROOT / "results" / "preds",
+    "importance": ROOT / "results" / "importance",
+    "tabnet": ROOT / "results" / "tabnet",
+    "metrics": ROOT / "results" / "metrics",
+    "figures": ROOT / "figures",
+    "models": ROOT / "models",
+}
+
+TARGET = "label"          # 0-6 (original Cover_Type 1-7 minus 1)
+ID_COL = "row_id"         # row index in the original 581,012-row file
+
+CLASS_NAMES = [
+    "Spruce/Fir",          # 0
+    "Lodgepole Pine",      # 1
+    "Ponderosa Pine",      # 2
+    "Cottonwood/Willow",   # 3
+    "Aspen",               # 4
+    "Douglas-fir",         # 5
+    "Krummholz",           # 6
+]
+N_CLASSES = len(CLASS_NAMES)
+
+NUMERIC_FEATURES = [
+    "Elevation", "Aspect", "Slope",
+    "Horizontal_Distance_To_Hydrology", "Vertical_Distance_To_Hydrology",
+    "Horizontal_Distance_To_Roadways",
+    "Hillshade_9am", "Hillshade_Noon", "Hillshade_3pm",
+    "Horizontal_Distance_To_Fire_Points",
+]
+WILDERNESS_FEATURES = [f"Wilderness_Area_{i}" for i in range(4)]
+SOIL_FEATURES = [f"Soil_Type_{i}" for i in range(40)]
+FEATURES = NUMERIC_FEATURES + WILDERNESS_FEATURES + SOIL_FEATURES   # 54 columns, fixed order
+
+MODELS = ["perceptron", "catboost", "tabnet"]
+VARIANTS = ["original", "smotenc", "ctgan"]

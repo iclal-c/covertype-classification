@@ -49,8 +49,18 @@ models/         saved models (not in git)
 docs/           team working guide (Proje-Calisma-Rehberi.pdf)
 ```
 
-Shared code: `src/config.py` (seed, paths, class names, feature order) and
+Shared code: `src/config.py` (seed, paths, file names, class names, feature order),
+`src/data_io.py` (`load_split`, `load_processed`, `load_missing`) and
 `src/evaluation.py` (`save_predictions` / `load_predictions`: one prediction-file format for all models).
+
+### Shared data files (Student 1)
+
+| File | Content |
+|---|---|
+| `data/splits/covtype_split_indices.npz` | Stratified 70/15/15 split of all 581,012 rows (`train_idx`, `val_idx`, `test_idx` = original row numbers) |
+| `data/splits/covtype_working_50k_indices.npz` | **Working split**: 35,000 / 7,500 / 7,500 rows, each drawn (stratified) from the matching full partition |
+| `data/missing/covtype_missing_50k.npz` | NaN-injected, not imputed (`X_{train,val,test}_missing`) |
+| `data/processed/covtype_processed_50k.npz` | Imputed data: `X_{part}_unscaled`, `X_{part}_scaled`, `y_{part}` (0–6), `{part}_idx`, `feature_names` |
 
 ### Shared conventions
 

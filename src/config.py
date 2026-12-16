@@ -13,7 +13,6 @@ RANDOM_STATE = 42
 
 PATHS = {
     "raw": ROOT / "data" / "raw",
-    "sample": ROOT / "data" / "sample",
     "splits": ROOT / "data" / "splits",
     "missing": ROOT / "data" / "missing",
     "processed": ROOT / "data" / "processed",
@@ -28,6 +27,14 @@ PATHS = {
 
 TARGET = "label"          # 0-6 (original Cover_Type 1-7 minus 1)
 ID_COL = "row_id"         # row index in the original 581,012-row file
+
+# Shared data files (Student 1). Keys inside each .npz are listed in src/data_io.py
+FILES = {
+    "split_full": PATHS["splits"] / "covtype_split_indices.npz",        # 581,012 rows, 70/15/15
+    "split_50k": PATHS["splits"] / "covtype_working_50k_indices.npz",   # 35,000 / 7,500 / 7,500
+    "missing_50k": PATHS["missing"] / "covtype_missing_50k.npz",        # NaN-injected, not imputed
+    "processed_50k": PATHS["processed"] / "covtype_processed_50k.npz",  # imputed (+ scaled)
+}
 
 CLASS_NAMES = [
     "Spruce/Fir",          # 0

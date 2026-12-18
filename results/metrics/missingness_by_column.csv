@@ -1,0 +1,13 @@
+,train,val,test,all_50k
+Elevation,30.0,29.987,30.12,30.016
+Aspect,29.834,29.68,30.307,29.882
+Slope,30.043,29.293,30.093,29.938
+H_Dist_Hydrology,29.714,30.333,30.413,29.912
+V_Dist_Hydrology,30.02,29.533,30.48,30.016
+H_Dist_Roadways,30.326,30.733,30.16,30.362
+Hillshade_9am,30.226,29.08,29.493,29.944
+Hillshade_Noon,30.0,29.96,29.92,29.982
+Hillshade_3pm,30.031,29.56,30.04,29.962
+H_Dist_FirePoints,30.251,31.053,30.04,30.34
+Wilderness_Area,0.0,0.0,0.0,0.0
+Soil_Type,0.0,0.0,0.0,0.0

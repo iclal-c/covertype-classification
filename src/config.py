@@ -34,6 +34,8 @@ FILES = {
     "split_50k": PATHS["splits"] / "covtype_working_50k_indices.npz",   # 35,000 / 7,500 / 7,500
     "missing_50k": PATHS["missing"] / "covtype_missing_50k.npz",        # NaN-injected, not imputed
     "processed_50k": PATHS["processed"] / "covtype_processed_50k.npz",  # imputed (+ scaled)
+    "smotenc_50k": PATHS["synthetic"] / "covtype_smotenc_50k.npz",      # real train + SMOTENC rows
+    "ctgan_50k": PATHS["synthetic"] / "covtype_ctgan_50k.npz",          # real train + CTGAN rows
 }
 
 CLASS_NAMES = [

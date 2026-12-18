@@ -2,17 +2,19 @@
 
 Usage in a notebook (notebooks/ folder):
     import sys; sys.path.append("..")
-    from src.data_io import load_processed
+    from src.data_io import load_processed, load_synthetic
     d = load_processed(scaled=True)
     X_train, y_train = d["X_train"], d["y_train"]
+    s = load_synthetic("smotenc", scaled=True)   # augmented train; val/test from d
 """
 import warnings
 
 import numpy as np
 
-from src.config import FEATURES, FILES
+from src.config import FEATURES, FILES, NUMERIC_FEATURES
 
 PARTS = ("train", "val", "test")
+N_NUMERIC = len(NUMERIC_FEATURES)   # first 10 columns are numeric
 
 
 def _feature_names(z):
@@ -54,6 +56,42 @@ def load_processed(scaled=True):
         assert out[f"X_{p}"].shape[1] == len(FEATURES), "expected 54 feature columns"
         assert not np.isnan(out[f"X_{p}"]).any(), f"NaN found in X_{p}"
     return out
+
+
+def _train_scaler():
+    """StandardScaler fitted on the real (imputed, unscaled) train numeric columns.
+
+    This is the same scaler Student 1 used for covtype_processed_50k.npz,
+    so synthetic rows are scaled exactly like the real data.
+    """
+    from sklearn.preprocessing import StandardScaler
+
+    z = np.load(FILES["processed_50k"], allow_pickle=False)
+    return StandardScaler().fit(z["X_train_unscaled"][:, :N_NUMERIC])
+
+
+def load_synthetic(method, scaled=True, synthetic_only=False):
+    """Augmented train set: 35,000 real rows first, then synthetic rows.
+
+    method: "smotenc" or "ctgan"
+    scaled=True  -> numeric columns scaled with the real-train scaler (Perceptron, TabNet)
+    scaled=False -> original units (CatBoost, plots, KS)
+    synthetic_only=True -> only the generated rows (TSTR, real-vs-synthetic plots)
+    Returns dict with X_train, y_train, is_synthetic, feature_names.
+    Validation and test sets are NOT here: always use load_processed() for them.
+    """
+    assert method in ("smotenc", "ctgan"), "method: 'smotenc' or 'ctgan'"
+    z = np.load(FILES[f"{method}_50k"], allow_pickle=False)
+    X = z["X_train_unscaled"].astype(np.float32).copy()
+    y = z["y_train"].astype(np.int64)
+    is_syn = z["is_synthetic"].astype(bool)
+    assert X.shape[1] == len(FEATURES), "expected 54 feature columns"
+    if scaled:
+        X[:, :N_NUMERIC] = _train_scaler().transform(X[:, :N_NUMERIC])
+    if synthetic_only:
+        X, y, is_syn = X[is_syn], y[is_syn], is_syn[is_syn]
+    return {"X_train": X, "y_train": y, "is_synthetic": is_syn,
+            "feature_names": _feature_names(z)}
 
 
 def load_missing():

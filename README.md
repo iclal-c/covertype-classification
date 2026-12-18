@@ -61,6 +61,11 @@ Shared code: `src/config.py` (seed, paths, file names, class names, feature orde
 | `data/splits/covtype_working_50k_indices.npz` | **Working split**: 35,000 / 7,500 / 7,500 rows, each drawn (stratified) from the matching full partition |
 | `data/missing/covtype_missing_50k.npz` | NaN-injected, not imputed (`X_{train,val,test}_missing`) |
 | `data/processed/covtype_processed_50k.npz` | Imputed data: `X_{part}_unscaled`, `X_{part}_scaled`, `y_{part}` (0–6), `{part}_idx`, `feature_names` |
+| `data/synthetic/covtype_smotenc_50k.npz` | Real train (first 35,000 rows) + SMOTENC rows: `X_train_unscaled`, `y_train`, `is_synthetic`, `feature_names` |
+| `data/synthetic/covtype_ctgan_50k.npz` | Real train (first 35,000 rows) + CTGAN rows, same keys |
+
+Synthetic files hold unscaled features only; `load_synthetic(method, scaled=True)` scales them with the
+real-train scaler. Validation and test sets always come from `load_processed()`.
 
 ### Shared conventions
 

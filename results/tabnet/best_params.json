@@ -1,0 +1,36 @@
+{
+  "params": {
+    "n_da": 32,
+    "n_steps": 6,
+    "gamma": 1.1712092258202458,
+    "lambda_sparse": 7.702208784102e-06,
+    "lr": 0.02717428777331259,
+    "batch_size": 2048,
+    "mask_type": "entmax"
+  },
+  "fixed": {
+    "weights": 1,
+    "max_epochs": 100,
+    "patience": 15,
+    "virtual_batch_size": 128,
+    "optimizer": "Adam",
+    "scheduler": "StepLR(step_size=10, gamma=0.9)",
+    "seed": 42
+  },
+  "search": {
+    "n_trials": 20,
+    "trial_max_epochs": 60,
+    "trial_patience": 10,
+    "best_trial": 10,
+    "best_trial_val_macro_f1": 0.5640364366851467
+  },
+  "final_model": {
+    "best_epoch": 45,
+    "n_epochs": 61,
+    "val": {
+      "macro_f1": 0.5640364366851467,
+      "weighted_f1": 0.6696955678772936,
+      "balanced_accuracy": 0.6804366714417525
+    }
+  }
+}

@@ -22,6 +22,6 @@
     "balanced_accuracy": 0.6605239454228736,
     "best_epoch": 31,
     "n_epochs": 47,
-    "sec_per_epoch": 5.481266397110959
+    "sec_per_epoch": 3.426770900158172
   }
 }

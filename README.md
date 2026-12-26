@@ -10,6 +10,7 @@ two synthetic data generators (SMOTENC, CTGAN) with fidelity and utility evaluat
 **Perceptron → CatBoost → TabNet**. Presentation: 24 December 2026.
 
 Where each requirement of the project brief is met: [`docs/RUBRIC_CHECKLIST.md`](docs/RUBRIC_CHECKLIST.md).
+Presentation slides: [`docs/Covertype_Presentation.pdf`](docs/Covertype_Presentation.pdf).
 
 ## Results
 
@@ -102,7 +103,7 @@ results/
   metrics/      summary tables
 figures/        the 6 mandatory diagnostic plots + TabNet loss / Optuna plots
 models/         saved models (not in git)
-docs/           rubric checklist
+docs/           presentation slides (PDF), rubric checklist
 ```
 
 Shared code: `src/config.py` (seed, paths, file names, class names, feature order),
